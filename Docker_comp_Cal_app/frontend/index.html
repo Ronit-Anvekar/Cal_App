@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Calculator App</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    /* --- Creative UI Enhancements --- */
+
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #4b79ff, #6ef7d8);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      padding: 20px;
+    }
+
+    .card {
+      width: 380px;
+      padding: 25px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+      animation: fadeIn 0.6s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .title {
+      font-size: 28px;
+      margin: 0 0 5px;
+      color: #ffffff;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 14px;
+      color: #e0f7ff;
+    }
+
+    .controls {
+      margin-top: 20px;
+    }
+
+    input, select {
+      padding: 12px;
+      font-size: 16px;
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      margin-bottom: 12px;
+      background: rgba(255, 255, 255, 0.25);
+      color: #003049;
+    }
+
+    .row.small {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    select {
+      width: 80px;
+    }
+
+    .btn {
+      padding: 12px;
+      flex: 1;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.25s ease;
+    }
+
+    .btn.primary {
+      background: #005eff;
+      color: white;
+      box-shadow: 0 4px 12px rgba(0, 94, 255, 0.4);
+    }
+
+    .btn.primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 94, 255, 0.6);
+    }
+
+    .btn.ghost {
+      background: rgba(255, 255, 255, 0.3);
+      color: #003049;
+    }
+
+    .btn.ghost:hover {
+      background: rgba(255, 255, 255, 0.5);
+    }
+
+    .result {
+      margin-top: 15px;
+      font-size: 20px;
+      color: white;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .history {
+      margin-top: 25px;
+      padding-top: 15px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .h2 {
+      font-size: 18px;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    #hist-placeholder {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.6);
+      text-align: center;
+    }
+
+    .card-footer {
+      margin-top: 20px;
+      text-align: center;
+      color: #e0f7ff;
+      font-size: 12px;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="card">
+    <header class="card-header">
+      <h1 class="title">⚡ Modern Calculator</h1>
+      <p class="subtitle">Frontend UI → Backend API</p>
+    </header>
+
+    <section class="controls">
+      <div class="row">
+        <input id="a" type="number" placeholder="Enter first number" />
+        <input id="b" type="number" placeholder="Enter second number" />
+      </div>
+
+      <div class="row small">
+        <select id="op" aria-label="operation">
+          <option value="add">+</option>
+          <option value="sub">−</option>
+          <option value="mul">×</option>
+          <option value="div">÷</option>
+        </select>
+
+        <button id="calc" class="btn primary">Calculate</button>
+        <button id="clear" class="btn ghost">Clear</button>
+      </div>
+
+      <p id="result" class="result">Result: —</p>
+    </section>
+
+    <section id="history" class="history">
+      <h2 class="h2">Recent Calculations</h2>
+      <div id="hist-placeholder" class="hist-placeholder">Loading…</div>
+    </section>
+
+    <footer class="card-footer">
+      <small>Creative UI · Backend Powered</small>
+    </footer>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
