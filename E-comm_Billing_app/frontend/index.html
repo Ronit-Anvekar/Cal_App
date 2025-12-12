@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Billing Dashboard — E‑comm Billing</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">E‑comm Billing</div>
+      <div class="top-actions">
+        <input id="search" placeholder="Search invoices..." />
+        <button id="refreshBtn" class="btn">Refresh</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <aside class="sidebar">
+        <div class="card small">
+          <h4>Summary</h4>
+          <div class="summary-row"><span>Invoices</span><strong id="summary-count">—</strong></div>
+          <div class="summary-row"><span>Total Amount</span><strong id="summary-total">—</strong></div>
+        </div>
+
+        <div class="card">
+          <h4>Create Invoice</h4>
+          <form id="invoiceForm" class="form">
+            <label>Customer</label>
+            <input id="customer" required />
+            <label>Amount (₹)</label>
+            <input id="amount" type="number" min="0" step="0.01" required />
+            <div class="form-row">
+              <button type="submit" class="btn primary">Add Invoice</button>
+              <button type="button" id="clearBtn" class="btn">Clear</button>
+            </div>
+            <div id="formMessage" class="muted"></div>
+          </form>
+        </div>
+
+        <div class="card muted small">
+          <h5>Help</h5>
+          <p>Uses the backend API at <code>/api/invoices</code>. Works with the proxy on port <strong>8082</strong>.</p>
+        </div>
+      </aside>
+
+      <section class="content">
+        <div class="card">
+          <div class="toolbar">
+            <h3>Invoices</h3>
+            <div class="toolbar-actions">
+              <select id="sortBy">
+                <option value="id">Sort: ID</option>
+                <option value="amount">Sort: Amount</option>
+                <option value="customer">Sort: Customer</option>
+              </select>
+              <button id="exportBtn" class="btn">Export CSV</button>\n    <button id="clearAllBtn" class="btn danger">Clear All</button>\n    <button id="historyBtn" class="btn">History</button>
+            </div>
+          </div>
+
+          <div id="tableWrap" class="table-wrap">
+            <table id="invoicesTable" class="invoices-table" aria-live="polite">
+              <thead>
+                <tr><th>ID</th><th>Customer</th><th>Amount (₹)</th><th>Actions</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+            <div id="emptyState" class="empty">No invoices yet — add one!</div>
+          </div>
+        
+<div id="historyWrap" class="table-wrap" style="display:none;">
+  <h4 style="margin-top:12px">Archived Invoices (History)</h4>
+  <table id="historyTable" class="invoices-table" aria-live="polite">
+    <thead>
+      <tr><th>Orig ID</th><th>Customer</th><th>Amount (₹)</th><th>Archived At</th></tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+  <div id="historyEmpty" class="empty">No archived invoices yet.</div>
+</div>
+</div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div>© E‑comm Billing • Lightweight demo UI</div>
+      <div class="muted">Built for local dev & demos</div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
