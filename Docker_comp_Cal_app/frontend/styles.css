@@ -1,0 +1,150 @@
+/* ---------- GLOBAL ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #4b79ff, #6ef7d8);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* ---------- CARD ---------- */
+.card {
+  width: 380px;
+  padding: 25px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+  animation: fadeIn 0.6s ease;
+}
+
+/* fade animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- TEXT ---------- */
+.title {
+  font-size: 28px;
+  color: #ffffff;
+  margin-bottom: 5px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #e0f7ff;
+}
+
+/* ---------- CONTROLS ---------- */
+.controls {
+  margin-top: 20px;
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.row.small {
+  flex-direction: row;
+  gap: 10px;
+  align-items: center;
+}
+
+input,
+select {
+  padding: 12px;
+  font-size: 16px;
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.25);
+  color: #003049;
+  outline: none;
+  transition: 0.2s;
+}
+
+input:focus,
+select:focus {
+  background: rgba(255, 255, 255, 0.4);
+  border-color: #ffffff;
+}
+
+/* ---------- BUTTONS ---------- */
+.btn {
+  padding: 12px;
+  flex: 1;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.25s ease;
+}
+
+.btn.primary {
+  background: #005eff;
+  color: white;
+  box-shadow: 0 4px 12px rgba(0, 94, 255, 0.4);
+}
+
+.btn.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 94, 255, 0.6);
+}
+
+.btn.ghost {
+  background: rgba(255, 255, 255, 0.3);
+  color: #003049;
+}
+
+.btn.ghost:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+/* ---------- RESULT ---------- */
+.result {
+  margin-top: 15px;
+  font-size: 20px;
+  color: white;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* ---------- HISTORY SECTION ---------- */
+.history {
+  margin-top: 25px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.h2 {
+  font-size: 18px;
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+
+#hist-placeholder {
+  font-size: 14px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* ---------- FOOTER ---------- */
+.card-footer {
+  margin-top: 20px;
+  text-align: center;
+  color: #e0f7ff;
+  font-size: 12px;
+}

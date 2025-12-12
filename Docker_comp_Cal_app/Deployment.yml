@@ -1,0 +1,204 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: cal-app
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: cal-app-db-secret
+  namespace: cal-app
+type: Opaque
+stringData:
+  POSTGRES_USER: caluser
+  POSTGRES_PASSWORD: StrongChangeMe!
+  POSTGRES_DB: caldb
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: cal-db-pvc
+  namespace: cal-app
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 5Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cal-postgres
+  namespace: cal-app
+  labels:
+    app: cal-postgres
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cal-postgres
+  template:
+    metadata:
+      labels:
+        app: cal-postgres
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:15
+          ports:
+            - containerPort: 5432
+          env:
+            - name: POSTGRES_USER
+              valueFrom:
+                secretKeyRef:
+                  name: cal-app-db-secret
+                  key: POSTGRES_USER
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: cal-app-db-secret
+                  key: POSTGRES_PASSWORD
+            - name: POSTGRES_DB
+              valueFrom:
+                secretKeyRef:
+                  name: cal-app-db-secret
+                  key: POSTGRES_DB
+          volumeMounts:
+            - name: pgdata
+              mountPath: /var/lib/postgresql/data
+      volumes:
+        - name: pgdata
+          persistentVolumeClaim:
+            claimName: cal-db-pvc
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cal-postgres-svc
+  namespace: cal-app
+spec:
+  selector:
+    app: cal-postgres
+  ports:
+    - port: 5432
+      targetPort: 5432
+  type: ClusterIP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cal-backend
+  namespace: cal-app
+  labels:
+    app: cal-backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: cal-backend
+  template:
+    metadata:
+      labels:
+        app: cal-backend
+    spec:
+      containers:
+        - name: backend
+          image: ronitanvekar/k8s:backend
+          ports:
+            - containerPort: 3000
+          env:
+            - name: NODE_ENV
+              value: production
+            - name: DB_HOST
+              value: cal-postgres-svc
+            - name: DB_PORT
+              value: "5432"
+            - name: DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: cal-app-db-secret
+                  key: POSTGRES_USER
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: cal-app-db-secret
+                  key: POSTGRES_PASSWORD
+            - name: DB_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: cal-app-db-secret
+                  key: POSTGRES_DB
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cal-backend-svc
+  namespace: cal-app
+spec:
+  selector:
+    app: cal-backend
+  ports:
+    - port: 80
+      targetPort: 3000
+  type: ClusterIP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cal-frontend
+  namespace: cal-app
+  labels:
+    app: cal-frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: cal-frontend
+  template:
+    metadata:
+      labels:
+        app: cal-frontend
+    spec:
+      containers:
+        - name: frontend
+          image: ronitanvekar/k8s:frontend
+          ports:
+            - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cal-frontend-svc
+  namespace: cal-app
+spec:
+  selector:
+    app: cal-frontend
+  ports:
+    - port: 80
+      targetPort: 80
+  type: ClusterIP
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: cal-app-ingress
+  namespace: cal-app
+spec:
+  rules:
+    - http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: cal-frontend-svc
+                port:
+                  number: 80
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: cal-backend-svc
+                port:
+                  number: 80
